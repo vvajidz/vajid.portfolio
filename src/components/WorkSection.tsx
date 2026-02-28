@@ -1,15 +1,51 @@
 import ScrollFloat from './ScrollFloat';
+import { ExternalLink } from 'lucide-react';
+import Magnet from './Magnet';
 
 const projects = [
   {
     title: "RENTWISE",
-    subtitle: "Home Renting Platform",
-    tech: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Zustand", "Tailwind"],
+    subtitle: "Luxury Home Renting Platform",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand"],
     highlights: [
-      "Full-stack application with clean MVC architecture",
-      "Advanced property management with image galleries, reviews & ratings, Geo-location maps",
-      "Responsive, modern UI across all devices",
+      "A full-stack luxury property rental platform with filtering, maps, and smooth UI.",
+      "Advanced property management with image galleries, reviews & ratings",
+      "Geo-location integration for property searching"
     ],
+    link: "https://rentwise-gilt.vercel.app/"
+  },
+  {
+    title: "LOCAFY",
+    subtitle: "Trusted Home Service Platform",
+    tech: ["React.js", "TypeScript", "Node.js", "Express.js"],
+    highlights: [
+      "Home service booking platform with microservice-based backend",
+      "Secure OAuth authentication for user and service providers",
+      "Real-time service tracking and booking management"
+    ],
+    link: "https://locafyy.netlify.app/"
+  },
+  {
+    title: "AJFAN PIZZA",
+    subtitle: "Modern Food Delivery Platform",
+    tech: ["Next.js", "Tailwind CSS", "Firebase", "Framer Motion"],
+    highlights: [
+      "Interactive pizza ordering app with real-time order updates",
+      "Seamless payment integration and delivery tracking",
+      "High-performance frontend with Framer Motion animations"
+    ],
+    link: "https://www.ajfanpizza.in/"
+  },
+  {
+    title: "DENTA",
+    subtitle: "Dental Clinic Appointment System",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
+    highlights: [
+      "Elegant dental appointment booking platform with doctor scheduling",
+      "Patient health record management and follow-up forms",
+      "Automated appointment reminders and scheduling logic"
+    ],
+    link: "https://denta-ecru.vercel.app/"
   },
   {
     title: "FORBI-POS",
@@ -17,9 +53,10 @@ const projects = [
     tech: ["React", "TypeScript", "Zustand", "shadcn/ui"],
     highlights: [
       "Real-time inventory, invoice generation, GST-compliant billing",
-      "Barcode scanning, multi-payment support, auto-invoice printing",
-      "Role-based access, sales insights, expense tracking, PDF/Excel exports",
+      "Barcode scanning and multi-payment support",
+      "Role-based access, sales insights, and expense tracking"
     ],
+    link: "https://4b-pos.vercel.app/"
   },
 ];
 
@@ -41,10 +78,10 @@ const WorkSection = () => {
         {projects.map((project, index) => (
           <div
             key={project.title}
-            className="border border-border p-8 md:p-12 hover:bg-secondary transition-colors group"
+            className="border border-border p-8 md:p-12 hover:bg-secondary transition-colors group relative"
           >
-            <div className="flex items-start justify-between mb-6">
-              <div>
+            <div className="flex flex-col md:flex-row md:items-start justify-between mb-6 gap-6">
+              <div className="flex-1">
                 <span className="text-7xl md:text-9xl font-black text-muted-foreground/20 leading-none">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -69,24 +106,39 @@ const WorkSection = () => {
                   {project.subtitle}
                 </ScrollFloat>
               </div>
+
+              <div className="flex flex-wrap gap-2 md:max-w-[40%]">
+                {project.tech.map((t) => (
+                  <span key={t} className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 border border-border">
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.tech.map((t) => (
-                <span key={t} className="text-xs font-bold tracking-wider uppercase px-3 py-1 border border-border">
-                  {t}
-                </span>
-              ))}
-            </div>
+            <div className="grid md:grid-cols-2 gap-8 items-end">
+              <ul className="space-y-3">
+                {project.highlights.map((h, i) => (
+                  <li key={i} className="text-muted-foreground text-sm flex items-start gap-3">
+                    <span className="text-accent font-bold mt-0.5">→</span>
+                    {h}
+                  </li>
+                ))}
+              </ul>
 
-            <ul className="space-y-2">
-              {project.highlights.map((h, i) => (
-                <li key={i} className="text-muted-foreground text-sm flex items-start gap-3">
-                  <span className="text-accent font-bold mt-0.5">→</span>
-                  {h}
-                </li>
-              ))}
-            </ul>
+              <div className="flex justify-start md:justify-end mt-6 md:mt-0">
+                <Magnet padding={50} magnetStrength={30}>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-6 py-3 bg-foreground text-background font-bold text-xs tracking-widest uppercase hover:bg-accent hover:text-white transition-colors"
+                  >
+                    Visit Project <ExternalLink size={14} />
+                  </a>
+                </Magnet>
+              </div>
+            </div>
           </div>
         ))}
       </div>

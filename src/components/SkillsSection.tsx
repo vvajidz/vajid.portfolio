@@ -2,11 +2,11 @@ import ScrollFloat from './ScrollFloat';
 import TargetCursor from './TargetCursor';
 
 const skills = {
-  Frontend: ["ReactJs", "NextJs", "TypeScript", "Tailwind", "Zustand"],
-  Backend: ["NodeJs", "ExpressJs", "RESTful APIs", "Microservice", "GRPC"],
-  "Databases": ["MongoDB", "Schema Modeling", "Query Optimization"],
-  "DevOps": ["Git", "GitHub", "CI/CD", "Vercel", "Render" ,"AWS","Docker","Jenkins"],
-  "Tools": ["Cloudinary", "OAuth", "Postman" ,"Framer Motion" , "N8N"],
+  Frontend: ["HTML", "CSS","JavaScript","ReactJs", "NextJs", "TypeScript", "Tailwind", "Zustand"],
+  Backend: ["NodeJs", "ExpressJs", "RESTful APIs", "Microservice", "GRPC",],
+  "Databases": ["MongoDB", "Schema Modeling", "NoSQL", "Query Optimization"],
+  "DevOps": ["Git", "GitHub", "CI/CD","Redis", "Vercel", "Render", "AWS", "Docker", "Jenkins"],
+  "Tools": ["Cloudinary", "OAuth", "Postman", "Framer Motion", "N8N"],
 };
 
 const SkillsSection = () => {
